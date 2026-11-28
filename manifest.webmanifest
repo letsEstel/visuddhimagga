@@ -1,0 +1,37 @@
+{
+ "name": "清净道论 · 一本就够",
+ "short_name": "清净道论",
+ "lang": "zh-Hans",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./",
+ "description": "觉音《清净道论》入门解读，可离线阅读。",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any"
+}
