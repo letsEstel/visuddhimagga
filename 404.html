@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="清净道论">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%231b1b1b' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%232f3f9e'/%3E%3C/svg%3E">
-<meta name="vism-pwa" content="1"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>{let t=null;try{t=(JSON.parse(localStorage.getItem('vism.prefs'))||{}).theme}catch(e){}const d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);if(document.querySelector('meta[name=vism-pwa]')){const l=document.createElement('link');l.rel='manifest';l.href=d?'manifest-dark.webmanifest':'manifest.webmanifest';document.head.appendChild(l)}}</script>
+<link rel="manifest" href="manifest-dark.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>{let t=null;try{t=(JSON.parse(localStorage.getItem('vism.prefs'))||{}).theme}catch(e){}const l=document.querySelector('link[rel=manifest]');if(l&&(t==='light'||(t!=='dark'&&!matchMedia('(prefers-color-scheme: dark)').matches)))l.href='manifest.webmanifest'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif:ital@1&display=swap" rel="stylesheet">
