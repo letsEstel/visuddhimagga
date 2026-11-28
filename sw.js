@@ -1,6 +1,6 @@
 // Offline reading: cache the book on first visit, then serve from cache and refresh in the background.
-const CACHE='vism-v1';
-const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const CACHE='vism-v2';
+const CORE=['./','index.html','manifest.webmanifest','manifest-dark.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

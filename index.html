@@ -11,7 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="清净道论">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%231b1b1b' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%232f3f9e'/%3E%3C/svg%3E">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="vism-pwa" content="1"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>{let t=null;try{t=(JSON.parse(localStorage.getItem('vism.prefs'))||{}).theme}catch(e){}const d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);if(document.querySelector('meta[name=vism-pwa]')){const l=document.createElement('link');l.rel='manifest';l.href=d?'manifest-dark.webmanifest':'manifest.webmanifest';document.head.appendChild(l)}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif:ital@1&display=swap" rel="stylesheet">
@@ -28,7 +29,7 @@
 :root[data-fs=s]{--fs:16px}
 :root[data-fs=l]{--fs:19.5px}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 16px + env(safe-area-inset-top))}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 16px + env(safe-area-inset-top))}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.9 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -4275,7 +4276,9 @@ function applyPrefs(){
  for(const seg of $$('.seg'))for(const b of seg.children)b.setAttribute('aria-pressed',String(prefs[seg.dataset.k]===b.dataset.v));
 }
 applyPrefs();
-pop.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;prefs[b.parentElement.dataset.k]=b.dataset.v;store.set('prefs',prefs);applyPrefs()});
+function syncBar(){const c=getComputedStyle(document.body).backgroundColor;for(const m of $$('meta[name=theme-color]')){m.removeAttribute('media');m.content=c}}
+syncBar();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncBar);
+pop.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;prefs[b.parentElement.dataset.k]=b.dataset.v;store.set('prefs',prefs);applyPrefs();syncBar()});
 function togglePop(open){pop.hidden=!open;$('#setBtn').setAttribute('aria-expanded',String(open))}
 $('#setBtn').addEventListener('click',e=>{e.stopPropagation();togglePop(pop.hidden)});
 document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))togglePop(false)});
